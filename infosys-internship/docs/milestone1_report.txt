@@ -1,0 +1,76 @@
+
+================================================================================
+MILESTONE 1: DATA COLLECTION AND PREPROCESSING - SUMMARY REPORT
+================================================================================
+
+1. DATASET OVERVIEW
+   - Total URLs collected: 30
+   - Training set: 21 samples (11 phishing, 10 legitimate)
+   - Validation set: 4 samples (2 phishing, 2 legitimate)
+   - Test set: 5 samples (2 phishing, 3 legitimate)
+   - Split ratio: ~70% train, ~15% validation, ~15% test
+
+2. DATA PREPROCESSING STEPS COMPLETED
+   [OK] Collected dataset of legitimate and phishing website URLs
+   [OK] Handled missing data (removed rows with missing URLs or labels)
+   [OK] Removed duplicate URLs
+   [OK] Validated label format (0=legitimate, 1=phishing)
+   [OK] Structured data into required format for analysis
+
+3. FEATURE EXTRACTION
+   Total features extracted: 15
+   
+   Feature List:
+    1. url_length
+    2. hostname_length
+    3. path_length
+    4. num_digits
+    5. num_hyphens
+    6. num_at
+    7. num_dots
+    8. num_subdirs
+    9. has_https
+   10. has_ip
+   11. suspicious_tld
+   12. path_entropy
+   13. query_entropy
+   14. contains_login
+   15. contains_verify
+
+4. FEATURE DESCRIPTIONS
+   - URL Structure Features:
+     • url_length: Total length of the URL
+     • hostname_length: Length of the domain name
+     • path_length: Length of the URL path
+     • num_digits: Count of numeric digits in URL
+     • num_hyphens: Count of hyphen characters
+     • num_at: Count of @ symbols (suspicious)
+     • num_dots: Count of dot characters
+     • num_subdirs: Count of forward slashes
+   
+   - Security Features:
+     • has_https: Whether URL uses HTTPS protocol
+     • has_ip: Whether domain contains IP address
+     • suspicious_tld: Whether TLD is in suspicious list
+   
+   - Content Features:
+     • path_entropy: Shannon entropy of URL path
+     • query_entropy: Shannon entropy of query string
+     • contains_login: Whether URL contains "login"
+     • contains_verify: Whether URL contains "verify"
+
+5. OUTPUT FILES GENERATED
+   [OK] data/processed/train.csv - Training dataset with features
+   [OK] data/processed/val.csv - Validation dataset with features
+   [OK] data/processed/test.csv - Test dataset with features
+
+6. DATA QUALITY METRICS
+   - No missing values in processed datasets
+   - All labels are binary (0 or 1)
+   - All URLs are valid strings
+   - Stratified split maintains class distribution
+
+================================================================================
+MILESTONE 1 COMPLETED SUCCESSFULLY [OK]
+Ready for Milestone 2: Model Architecture, Training, and Evaluation
+================================================================================
